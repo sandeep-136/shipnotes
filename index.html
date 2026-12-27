@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipnotes · release notes from a git log</title>
+<meta name="description" content="Paste a git log and get release notes: conventional commits grouped into breaking changes, features and fixes, with a semver bump and commit links.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="wordmark" href="#/">SHIPNOTES<span>.</span></a>
+  <p class="meta">release notes from a git log</p>
+</header>
+
+<main class="wrap" id="app">
+  <div id="view"></div>
+</main>
+
+<footer class="wrap">
+  <p class="credit">A project by Sandeep Sagar</p>
+  <p class="fine">Everything runs in this page: your log is never sent anywhere. The rules are on the rules page, including what the tool cannot know.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
