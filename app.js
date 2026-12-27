@@ -80,7 +80,7 @@ function notesView() {
     </div>
     <label for="repo">Repository URL (optional, for commit links)</label>
     <input id="repo" value="${esc(state.repo)}" placeholder="https://github.com/sandeep-136/shipnotes">
-    <label class="check"><input type="checkbox" id="authors" ${state.authors ? "checked" : ""}> Include authors (needs %an in the log)</label>
+    <label class="check"><input type="checkbox" id="authors" ${state.authors ? "checked" : ""}> Include the author on each line</label>
 
     <div class="grid">
       <div class="stat"><b>${kept}</b><span>commits kept</span></div>
@@ -88,7 +88,7 @@ function notesView() {
       <div class="stat"><b><span class="pill ${summary.bump}">${summary.bump}</span></b><span>semver bump</span></div>
       <div class="stat"><b>${suggested ? esc(suggested) : "—"}</b><span>next version</span></div>
     </div>
-    ${kept === 0 ? `<p class="note">Nothing parsed yet. Paste a log, or load the example to see the shape.</p>` : ""}
+    <p class="note" id="empty-note" ${kept === 0 ? "" : "hidden"}>Nothing parsed yet. Paste a log, or load the example to see the shape.</p>
 
     <h2>The notes</h2>
     <div class="actions">
@@ -134,6 +134,8 @@ function refreshPreview() {
   const { markdown, summary, suggested } = compute();
   const out = document.getElementById("out");
   if (out) out.textContent = markdown;
+  const note = document.getElementById("empty-note");
+  if (note) note.hidden = summary.commits.length > 0;
   const stats = document.querySelectorAll(".stat b");
   if (stats.length === 4) {
     stats[0].textContent = summary.commits.length;
